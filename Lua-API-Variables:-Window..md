@@ -1,10 +1,21 @@
-All of the window related are gotten from this variable.
+All of the window functions can be viewed here, and then you can start messing around with the window!
 
-# `fullscreen` (returns boolean)
-Whatever or not if the fullscreen is used or not.
+# Functions
+### `setWindowSize(?width:Int = 1280, ?height:Int = 720)`
+Sets the window size for you
 
-# `width` (returns int)
-The width of the window.
+* `width` - Width by pixels
+* `height` - Height by pixels
 
-# `height` (returns int)
-The height of the window.
+### `sendPopup(?title:String = "", desc:String = "")`
+Sends a window popup from the engine.
+
+`title` - Title for your window popup, leave empty for `modName`.
+`desc` - Description for your window popup, will be an error if nothing is set.
+
+# Variables.
+### `width` (returns int)
+Gets the width of the window.
+
+### `height` (returns int)
+Gets the height of the window.
