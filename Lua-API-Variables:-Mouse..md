@@ -6,5 +6,5 @@ The Mouse's X Position
 # `mouseY` (returns int)
 The Mouse's Y Position
 
-# `mouseMoved`(returns boolean)
+# `mouseMoved` (returns boolean)
 Checks if the mouse has been moved or not.
