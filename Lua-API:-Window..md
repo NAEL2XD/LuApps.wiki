@@ -19,3 +19,6 @@ Gets the width of the window.
 
 ### `height` (returns int)
 Gets the height of the window.
+
+### `fps` (returns int)
+Gets the FPS that it's been set.
