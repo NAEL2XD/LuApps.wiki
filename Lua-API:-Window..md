@@ -13,6 +13,12 @@ Sends a window popup from the engine.
 `title` - Title for your window popup, leave empty for `modName`.
 `desc` - Description for your window popup, will be an error if nothing is set.
 
+### `cleanMemory()`
+Uses garbage collect to clean memory.
+
+**WARNING:**
+Doing this multiple amount of times can cause lag spikes, so be careful and do not make it trigger every frame! You should put it on `create` function.
+
 # Variables.
 ### `width` (returns int)
 Gets the width of the window.
