@@ -4,6 +4,11 @@ Includes all VARIABLES, FUNCTIONS and EVENTS on all and what they do!
 
 If there's something below, but don't know what they do? You can use CTRL+F and find which function or variable and then see what it does for the function, event or variable!
 
+There are a total of:
+* 48 functions.
+* 11 variables.
+* 3 events.
+
 # Functions
 ### `print(text:String)` -> `void`
 Prints to console.
@@ -277,6 +282,7 @@ Gets the color from FlxColor and returns it's color value.
 
 [Lists of FlxColor that can be used](https://api.haxeflixel.com/flixel/util/FlxColor.html)
 
+
 # Variables
 ### `author` -> `string`
 The current author that made the mod.
@@ -310,6 +316,7 @@ The path of the mod next to the engine that it's running.
 
 ### `time` -> `number`
 Sees how long has it ran for.
+
 
 # Events
 ### `create()`
