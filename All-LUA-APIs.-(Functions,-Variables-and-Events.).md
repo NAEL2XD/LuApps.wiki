@@ -218,7 +218,7 @@ Returns `true` or `false` depending on how high your chance is and how large the
 ### `cleanMemory()`
 Uses garbage collect to clean memory.
 
-# WARNING:
+***WARNING:***
 Doing this multiple amount of times can cause lag spikes, so be careful and do not make it trigger every frame!
 You should put it on `create` function.
 
