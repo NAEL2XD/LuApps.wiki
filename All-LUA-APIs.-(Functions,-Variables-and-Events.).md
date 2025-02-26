@@ -10,41 +10,41 @@ There are a total of:
 * 3 events.
 
 # Functions
-### `print(text:String)` -> `void`
+### `print(text:String)`
 Prints to console.
 
-### `makeSprite(tag:String, ?image:String, ?x:Float = 0, ?y:Float = 0)` -> `void`
+### `makeSprite(tag:String, ?image:String, ?x:Float = 0, ?y:Float = 0)`
 Spawns a Sprite with no animations using the tag `tag`, it will be using the image `image`.png, and will be spawned on position `x`, `y` If you want to make a Black screen with no texture, leave `image` field empty and use (makeGraphic)[]
 
 If another Sprite that exists is already using the tag `tag`, it will be removed.
 
-### `addSprite(tag:String, front:Bool = false)` -> `void`
+### `addSprite(tag:String, front:Bool = false)`
 Adds a Sprite with the specified tag, either in front or behind the characters.
 
-### `removeSprite(tag:String)` -> `void`
+### `removeSprite(tag:String)`
 Removes Sprite with the specified tag
 * `tag` - The Sprite's tag
 
-### `makeText(tag:String, text:String, width:Int, x:Float, y:Float)` -> `void`
+### `makeText(tag:String, text:String, width:Int, x:Float, y:Float)`
 Creates Text object on position `x`, `y` and a width with 'width'
 
-### `addText(tag:String)` -> `void`
+### `addText(tag:String)`
 Spawns Text on the stage
 
-### `removeText(tag:String, destroy:Bool = true)` -> `void`
+### `removeText(tag:String, destroy:Bool = true)`
 Removes Text with the specified tag
 * `tag` - The Sprite's tag
 
-### `setTextString(tag:String, text:String)` -> `void`
+### `setTextString(tag:String, text:String)`
 Sets text string at the specified tag
 
-### `setTextSize(tag:String, size:Int)` -> `void`
+### `setTextSize(tag:String, size:Int)`
 Sets text size at the specified tag
 
-### `setTextBorder(tag:String, size:Int, color:String)` -> `void`
+### `setTextBorder(tag:String, size:Int, color:String)`
 Sets text border at the specified tag
 
-### `setTextBorderStyle(tag:String, style:String, hexColor:String, ?size:Float = 1, ?quality:Float = 1)` -> `void`
+### `setTextBorderStyle(tag:String, style:String, hexColor:String, ?size:Float = 1, ?quality:Float = 1)`
 Sets the text's border into a very special style.
 
 * `tag` - The text's tag.
@@ -53,26 +53,26 @@ Sets the text's border into a very special style.
 * `size` - Size of the border, will be 1 if default.
 * `quality` - The quality of the border, will likely lag if it's too high.
 
-### `setTextColor(tag:String, color:String)` -> `void`
+### `setTextColor(tag:String, color:String)`
 Sets text color at the specified tag
 
-### `setTextFont(tag:String, font:String)` -> `void`
+### `setTextFont(tag:String, font:String)`
 Sets text font at the specified tag
 
-### `setTextAlignment(tag:String, alignment:String = 'left')` -> `void`
+### `setTextAlignment(tag:String, alignment:String = 'left')`
 Sets text alignment at the specified tag `'left'`,`'right'`, or `'center'`
 
-### `playMusic(music:String, ?volume:Float = 1, ?loop:Bool = false)` -> `void`
+### `playMusic(music:String, ?volume:Float = 1, ?loop:Bool = false)`
 * `music` - File name (Should be located in `mods/modName/music/`)
 * `volume` - Optional value, volume percent goes from `0` to `1`. Default value: `1`
 * `volume` - Optional value, if the music should loop indefinitely. Default value: `false`
 
-### `setWindowSize(?width:Int = 1280, ?height:Int = 720)` -> `void`
+### `setWindowSize(?width:Int = 1280, ?height:Int = 720)`
 Sets the window size for you
 * `width` - Width by pixels
 * `height` - Height by pixels
 
-### `setProperty(variable:String, value:Dynamic)` -> `void`
+### `setProperty(variable:String, value:Dynamic)`
 Works in the same way as `getProperty()`, but it sets a new value for the variable.
 
 Also returns the new value of the variable.
@@ -106,14 +106,14 @@ Get if the mouse button `key` is being held on the current frame.
 
 Buttons: `'left'`, `'right'`, `'middle'`, `'any'`
 
-### `setBlend(obj:String, blend:String = '')` -> `void`
+### `setBlend(obj:String, blend:String = '')`
 Changes the blend mode of a Sprite (Works similar to how Photoshop do it)
 * `obj` - Sprite tag or Object variable name
 * `blend` - Blend mode to use. Example: `add`, `darken`, `normal`.
 
 [Lists of blend modes.](https://api.haxe.org/flash/display/BlendMode.html)
 
-### `doTweenX(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)` -> `void`
+### `doTweenX(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)`
 Do a Tween on an object's X value
 
 **Calling this function will cancel another tween that is using the same tag!**
@@ -126,7 +126,7 @@ Do a Tween on an object's X value
 Example: To do a tween to sprite's Scale X, you should use `doTweenX('tween', 'sprite.scale', 1.5, 1, 'elasticInOut')`, when the tween ends, it will do a callback for `onTweenCompleted('tween')`
 [Lists of tween that can be done.](https://api.haxeflixel.com/flixel/tweens/FlxEase.html)
 
-### `doTweenY(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)` -> `void`
+### `doTweenY(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)`
 Do a Tween on an object's Y value
 
 **Calling this function will cancel another tween that is using the same tag!**
@@ -139,7 +139,7 @@ Do a Tween on an object's Y value
 Example: To do a tween to sprite's Scale X, you should use `doTweenX('tween', 'sprite.scale', 1.5, 1, 'elasticInOut')`, when the tween ends, it will do a callback for `onTweenCompleted('tween')`
 [Lists of tween that can be done.](https://api.haxeflixel.com/flixel/tweens/FlxEase.html)
 
-### `doTweenAngle(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)` -> `void`
+### `doTweenAngle(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)`
 Do a Tween on an object's Angle value
 
 **Calling this function will cancel another tween that is using the same tag!**
@@ -152,7 +152,7 @@ Do a Tween on an object's Angle value
 Example: To do a tween to sprite's Scale X, you should use `doTweenX('tween', 'sprite.scale', 1.5, 1, 'elasticInOut')`, when the tween ends, it will do a callback for `onTweenCompleted('tween')`
 [Lists of tween that can be done.](https://api.haxeflixel.com/flixel/tweens/FlxEase.html)
 
-### `doTweenAlpha(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)` -> `void`
+### `doTweenAlpha(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)`
 Do a Tween on an object's Alpha value
 
 **Calling this function will cancel another tween that is using the same tag!**
@@ -165,7 +165,7 @@ Do a Tween on an object's Alpha value
 Example: To do a tween to sprite's Scale X, you should use `doTweenX('tween', 'sprite.scale', 1.5, 1, 'elasticInOut')`, when the tween ends, it will do a callback for `onTweenCompleted('tween')`
 [Lists of tween that can be done.](https://api.haxeflixel.com/flixel/tweens/FlxEase.html)
 
-### `doTweenColor(tag:String, vars:String, targetColor:String, duration:Float, ease:String)` -> `void`
+### `doTweenColor(tag:String, vars:String, targetColor:String, duration:Float, ease:String)`
 Do a Tween on an object's color
 
 **Calling this function will cancel another tween that is using the same tag!**
@@ -178,21 +178,21 @@ Do a Tween on an object's color
 Example: To tween sprite's color to Red, you should use `doTweenColor('tween', 'sprite', 'FF0000', 1, 'linear')`, when the tween ends, it will do a callback for `onTweenCompleted('tween')`
 [Lists of tween that can be done.](https://api.haxeflixel.com/flixel/tweens/FlxEase.html)
 
-### `setMouseVisibility(?show:Bool = true)` -> `void`
+### `setMouseVisibility(?show:Bool = true)`
 Sets the visibility for the cursor.
 * `show` - Whatever or not you want to show the cursor icon.
 
-### `playSound(sound:String)` -> `void`
+### `playSound(sound:String)`
 Plays sound from mods/raw/sounds.
 * `sound` - Name of the file to play.
 
-### `moveTowardsMouse(tag:String, speed:Int = 60)` -> `void`
+### `moveTowardsMouse(tag:String, speed:Int = 60)`
 Moves the sprite to the mouse's `x` and `y` position.
 
 * `tag` - The sprite tag.
 * `speed` - What speed do you wanna use? Defaults to 60 if empty.
 
-### `sendPopup(?title:String = "", desc:String = "")` -> `void`
+### `sendPopup(?title:String = "", desc:String = "")`
 Sends a window popup from the engine.
 
 * `title` - Title for your window popup, leave empty for `modName`. 
@@ -215,14 +215,14 @@ Returns `true` or `false` depending on how high your chance is and how large the
 
 * `chance` -  How low or high you want the chances, can be 0 - 100. Default is 50.
 
-### `cleanMemory()` -> `void`
+### `cleanMemory()`
 Uses garbage collect to clean memory.
 
 # WARNING:
 Doing this multiple amount of times can cause lag spikes, so be careful and do not make it trigger every frame!
 You should put it on `create` function.
 
-### `makeGraphic(obj:String, ?width:Int = 256, ?height:Int = 256, ?color:String = "FFFFFF")` -> `void`
+### `makeGraphic(obj:String, ?width:Int = 256, ?height:Int = 256, ?color:String = "FFFFFF")`
 Used for making an object use a solid color Width x Height frame instead of a texture.
 * `obj` - Lua Sprite tag or Object variable name
 * `width` - Width in pixels of the graphic you want to create
@@ -231,7 +231,7 @@ Used for making an object use a solid color Width x Height frame instead of a te
 
 Example: Use `makeGraphic('testBlackSquare', 1000, 1000, '000000')` to make the Lua Sprite with the tag "testBlackSquare" turn into a 1000x1000 black square.
 
-### `screenCenter(obj:String, ?pos:String = 'xy')` -> `void`
+### `screenCenter(obj:String, ?pos:String = 'xy')`
 Centers a object on screen
 
 ### `stringEndsWith(str:String, end:String)` -> `boolean`
@@ -246,13 +246,13 @@ Checks if `str` starts with `start`
 ### `stringTrim(str:String)` -> `string`
 Removes empty characters from the beginning and end of `string`
 
-### `scaleObject(obj:String, x:Float, y:Float)` -> `void`
+### `scaleObject(obj:String, x:Float, y:Float)`
 Scales an object/tag with the listed arguments
 * `obj` - Your sprite/text tag.
 * `x` - Scale to X, Set to 1 for default.
 * `y` - Scale to Y, Set to 1 for default.
 
-### `runTimer(tag:String, time:Float = 1, loops:Int = 1)` -> `void`
+### `runTimer(tag:String, time:Float = 1, loops:Int = 1)`
 Runs a timer with a determined duration and loops count.
 
 **Calling this function will cancel another timer that is using the same tag!**
@@ -260,10 +260,10 @@ Runs a timer with a determined duration and loops count.
 * `time` - Optional value, how much time it takes to finish a loop. Default value is `1`
 * `loops` - Optional value, how much loops should it do, if it's set to `0`, it will repeat indefinitely. Default value is `1`
 
-### `cancelTimer(tag:String)` -> `void`
+### `cancelTimer(tag:String)`
 Cancels a timer using the tag `tag`, if there even is one.
 
-### `cancelTween(tag:String)` -> `void`
+### `cancelTween(tag:String)`
 Cancels a tween using the tag `tag`, if there even is one.
 
 ### `getContent(file:String = '')` -> `string`
