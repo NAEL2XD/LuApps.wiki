@@ -3,10 +3,11 @@ All of the LUA APIs in this page!
 Includes all VARIABLES, FUNCTIONS and EVENTS on all and what they do!
 
 If there's something below, but don't know what they do? You can use CTRL+F and find which function or variable and then see what it does for the function, event or variable!
+<small>This was automated, click here > [^1]</small>
 
 There are a total of:
-* 48 functions.
-* 11 variables.
+* 49 functions.
+* 12 variables.
 * 3 events.
 
 # Functions
@@ -226,7 +227,7 @@ You should put it on `create` function.
 Used for making an object use a solid color Width x Height frame instead of a texture.
 * `obj` - Lua Sprite tag or Object variable name
 * `width` - Width in pixels of the graphic you want to create
-`height` - Height in pixels of the graphic you want to create
+* `height` - Height in pixels of the graphic you want to create
 * `color` - Color string, works the same as `getColorFromHex()`
 
 Example: Use `makeGraphic('testBlackSquare', 1000, 1000, '000000')` to make the Lua Sprite with the tag "testBlackSquare" turn into a 1000x1000 black square.
@@ -271,7 +272,7 @@ Gets the file, reads it and returns the String.
 
 **Make sure the file exists, if it doesn't then warning is thrown.**
 
-`file` - File path inside `modRaw` (mods/raw/file.txt)
+`file` - File path inside `mods/raw/assets/data`
 
 ### `getColorFromFlx(color:String = '')` -> `FlxColor`
 Gets the color from FlxColor and returns it's color value.
@@ -281,6 +282,11 @@ Gets the color from FlxColor and returns it's color value.
 **If `color` is empty, it will use the `WHITE` color.**
 
 [Lists of FlxColor that can be used](https://api.haxeflixel.com/flixel/util/FlxColor.html)
+
+### `setWindowName(name:String = "LuApps")`
+Sets the window name next to the icon.
+
+* `name` - The name of the window you want to set, defaults to `LuApps`.
 
 
 # Variables
@@ -317,6 +323,11 @@ The path of the mod next to the engine that it's running.
 ### `time` -> `number`
 Sees how long has it ran for.
 
+### `osName` -> `string`
+Gets the running Operating System's Name.
+
+An example would be if you're running '**Generic PnP Monitor**'.
+
 
 # Events
 ### `create()`
@@ -328,3 +339,4 @@ Function called when script moves 1 frame.
 ### `tweenComplete(tag:String)`
 Function called when a tween is completed.
 
+[^1]: *Generated from luapi2markdown in [extras/luapi2markdown.py](https://github.com/NAEL2XD/LuApps/tree/main/source)*
