@@ -1,5 +1,7 @@
 All of the LUA APIs in this page!
+
 Includes all VARIABLES, FUNCTIONS and EVENTS on all and what they do!
+
 If there's something below, but don't know what they do? You can use CTRL+F and find which function or variable and then see what it does for the function, event or variable!
 
 # Functions
@@ -318,3 +320,4 @@ Function called when script moves 1 frame.
 
 ### `tweenComplete(tag:String)`
 Function called when a tween is completed.
+
