@@ -14,7 +14,7 @@ There are a total of:
 Prints to console.
 
 ### `makeSprite(tag:String, ?image:String, ?x:Float = 0, ?y:Float = 0)`
-Spawns a Sprite with no animations using the tag `tag`, it will be using the image `image`.png, and will be spawned on position `x`, `y` If you want to make a Black screen with no texture, leave `image` field empty and use (makeGraphic)[https://github.com/NAEL2XD/LuApps/wiki/All-LUA-APIs.-(Functions,-Variables-and-Events.)#makegraphicobjstring-widthint--256-heightint--256-colorstring--ffffff]
+Spawns a Sprite with no animations using the tag `tag`, it will be using the image `image`.png, and will be spawned on position `x`, `y` If you want to make a Black screen with no texture, leave `image` field empty and use [makeGraphic](https://github.com/NAEL2XD/LuApps/wiki/All-LUA-APIs.-(Functions,-Variables-and-Events.)#makegraphicobjstring-widthint--256-heightint--256-colorstring--ffffff)
 
 If another Sprite that exists is already using the tag `tag`, it will be removed.
 
