@@ -340,5 +340,3 @@ Function called when script moves 1 frame.
 ### `tweenComplete(tag:String)`
 Function called when a tween is completed.
 
-# This was generated!
-*Generated from luapi2markdown in [extras/luapi2markdown.py](https://github.com/NAEL2XD/LuApps/tree/main/source)*
