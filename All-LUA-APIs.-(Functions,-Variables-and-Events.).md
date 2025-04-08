@@ -4,362 +4,472 @@ Includes all VARIABLES, FUNCTIONS and EVENTS on all and what they do!
 
 If there's something below, but don't know what they do? You can use CTRL+F and find which function or variable and then see what it does for the function, event or variable!
 
-<small>This was generated, click [here](https://github.com/NAEL2XD/LuApps/blob/main/extras/main.py) for the code.</small>
-
 There are a total of:
-* 52 functions.
-* 14 variables.
-* 3 events.
+* 58 functions.
+* 16 variables.
+* 4 events.
 
 # Functions
-### `print(text:String)`
-Prints to console.
+### `addSprite(tag:String, ?front:Bool = false)`
+Adds the sprite inside the game using tag's `tag` and then either making it go to `front` or not.
 
-### `makeSprite(tag:String, ?image:String, ?x:Float = 0, ?y:Float = 0)`
-Spawns a Sprite with no animations using the tag `tag`, it will be using the image `image`.png, and will be spawned on position `x`, `y` If you want to make a Black screen with no texture, leave `image` field empty and use [makeGraphic](https://github.com/NAEL2XD/LuApps/wiki/All-LUA-APIs.-(Functions,-Variables-and-Events.)#makegraphicobjstring-widthint--256-heightint--256-colorstring--ffffff)
-
-If another Sprite that exists is already using the tag `tag`, it will be removed.
-
-### `addSprite(tag:String, front:Bool = false)`
-Adds a Sprite with the specified tag, either in front or behind the characters.
-
-### `removeSprite(tag:String)`
-Removes Sprite with the specified tag
-* `tag` - The Sprite's tag
-
-### `makeText(tag:String, text:String, width:Int, x:Float, y:Float)`
-Creates Text object on position `x`, `y` and a width with 'width'
+**Args**:
+* `tag` - The tag name for the sprite.
+* `front` *(Optional)* - Whatever or not you want it to be on the front or not.
 
 ### `addText(tag:String)`
-Spawns Text on the stage
+Adds the tag named `tag` to display text in there.
 
-### `removeText(tag:String, destroy:Bool = true)`
-Removes Text with the specified tag
-* `tag` - The Sprite's tag
-
-### `setTextString(tag:String, text:String)`
-Sets text string at the specified tag
-
-### `setTextSize(tag:String, size:Int)`
-Sets text size at the specified tag
-
-### `setTextBorder(tag:String, size:Int, color:String)`
-Sets text border at the specified tag
-
-### `setTextBorderStyle(tag:String, style:String, hexColor:String, ?size:Float = 1, ?quality:Float = 1)`
-Sets the text's border into a very special style.
-
-* `tag` - The text's tag.
-* `style` - What style do you wanna use? Available options: `shadow`, `outline`, `outlinefast`. default is `none`
-* `hexcolor` - Ditto, what hex do you wanna use.
-* `size` - Size of the border, will be 1 if default.
-* `quality` - The quality of the border, will likely lag if it's too high.
-
-### `setTextColor(tag:String, color:String)`
-Sets text color at the specified tag
-
-### `setTextFont(tag:String, font:String)`
-Sets text font at the specified tag
-
-### `setTextAlignment(tag:String, alignment:String = 'left')`
-Sets text alignment at the specified tag `'left'`,`'right'`, or `'center'`
-
-### `playMusic(music:String, ?volume:Float = 1, ?loop:Bool = false)`
-* `music` - File name (Should be located in `mods/modName/music/`)
-* `volume` - Optional value, volume percent goes from `0` to `1`. Default value: `1`
-* `volume` - Optional value, if the music should loop indefinitely. Default value: `false`
-
-### `setWindowSize(?width:Int = 1280, ?height:Int = 720)`
-Sets the window size for you
-* `width` - Width by pixels
-* `height` - Height by pixels
-
-### `setProperty(variable:String, value:Dynamic)`
-Works in the same way as `getProperty()`, but it sets a new value for the variable.
-
-Also returns the new value of the variable.
-
-Example: To move a sprite's `x` variable, use `setProperty('sprite.x', 50)`
-
-### `getProperty(variable:String)` -> `?`
-Returns a current variable from Dummy's state.
-
-It can also be used to get the variable from an object that is inside Dummy or a Sprite.
-
-Example: If you wanted to get the current sprite's `x` value, you should use `getProperty('sprite.x') -> 50`
-
-### `keyJustPressed(?key:String)` -> `boolean`
-Checks if specific keyboard key was pressed on that frame, will be false if the frame passes.
-
-[List of Keys](https://api.haxeflixel.com/flixel/input/keyboard/FlxKeyList.html)
-
-### `keyPressed(?key:String)` -> `boolean`
-Checks if specific keyboard key was pressed on any frame.
-
-[List of Keys](https://api.haxeflixel.com/flixel/input/keyboard/FlxKeyList.html)
-
-### `mouseClicked(?key:String)` -> `boolean`
-Get if the mouse button `key` just got pressed on the current frame. leave 'name' blank for left mouse
-
-Buttons: `'left'`, `'right'`, `'middle'`, `'any'`
-
-### `mousePressed(?key:String)` -> `boolean`
-Get if the mouse button `key` is being held on the current frame.
-
-Buttons: `'left'`, `'right'`, `'middle'`, `'any'`
-
-### `setBlend(obj:String, blend:String = '')`
-Changes the blend mode of a Sprite (Works similar to how Photoshop do it)
-* `obj` - Sprite tag or Object variable name
-* `blend` - Blend mode to use. Example: `add`, `darken`, `normal`.
-
-[Lists of blend modes.](https://api.haxe.org/flash/display/BlendMode.html)
-
-### `doTweenX(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)`
-Do a Tween on an object's X value
-
-**Calling this function will cancel another tween that is using the same tag!**
-* `tag` - Once the tween is finished, it will do a callback of `onTweenCompleted(tag)`
-* `vars` - Variable to tween, example: `sprite` for tweening sprite's X position, `sprite.scale` for tweening sprite's Scale X
-* `value` - Target value on the tween end
-* `duration` - How much time it will take for the tween to end
-* `ease` - The tweening method used, example: `linear`, `circInOut`. Check the link on the note i've added up here
-
-Example: To do a tween to sprite's Scale X, you should use `doTweenX('tween', 'sprite.scale', 1.5, 1, 'elasticInOut')`, when the tween ends, it will do a callback for `onTweenCompleted('tween')`
-[Lists of tween that can be done.](https://api.haxeflixel.com/flixel/tweens/FlxEase.html)
-
-### `doTweenY(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)`
-Do a Tween on an object's Y value
-
-**Calling this function will cancel another tween that is using the same tag!**
-* `tag` - Once the tween is finished, it will do a callback of `onTweenCompleted(tag)`
-* `vars` - Variable to tween, example: `sprite` for tweening sprite's X position, `sprite.scale` for tweening sprite's Scale X
-* `value` - Target value on the tween end
-* `duration` - How much time it will take for the tween to end
-* `ease` - The tweening method used, example: `linear`, `circInOut`. Check the link on the note i've added up here
-
-Example: To do a tween to sprite's Scale X, you should use `doTweenX('tween', 'sprite.scale', 1.5, 1, 'elasticInOut')`, when the tween ends, it will do a callback for `onTweenCompleted('tween')`
-[Lists of tween that can be done.](https://api.haxeflixel.com/flixel/tweens/FlxEase.html)
-
-### `doTweenAngle(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)`
-Do a Tween on an object's Angle value
-
-**Calling this function will cancel another tween that is using the same tag!**
-* `tag` - Once the tween is finished, it will do a callback of `onTweenCompleted(tag)`
-* `vars` - Variable to tween, example: `sprite` for tweening sprite's X position, `sprite.scale` for tweening sprite's Scale X
-* `value` - Target value on the tween end
-* `duration` - How much time it will take for the tween to end
-* `ease` - The tweening method used, example: `linear`, `circInOut`. Check the link on the note i've added up here
-
-Example: To do a tween to sprite's Scale X, you should use `doTweenX('tween', 'sprite.scale', 1.5, 1, 'elasticInOut')`, when the tween ends, it will do a callback for `onTweenCompleted('tween')`
-[Lists of tween that can be done.](https://api.haxeflixel.com/flixel/tweens/FlxEase.html)
-
-### `doTweenAlpha(tag:String, vars:String, value:Dynamic, duration:Float, ease:String)`
-Do a Tween on an object's Alpha value
-
-**Calling this function will cancel another tween that is using the same tag!**
-* `tag` - Once the tween is finished, it will do a callback of `onTweenCompleted(tag)`
-* `vars` - Variable to tween, example: `sprite` for tweening sprite's X position, `sprite.scale` for tweening sprite's Scale X
-* `value` - Target value on the tween end
-* `duration` - How much time it will take for the tween to end
-* `ease` - The tweening method used, example: `linear`, `circInOut`. Check the link on the note i've added up here
-
-Example: To do a tween to sprite's Scale X, you should use `doTweenX('tween', 'sprite.scale', 1.5, 1, 'elasticInOut')`, when the tween ends, it will do a callback for `onTweenCompleted('tween')`
-[Lists of tween that can be done.](https://api.haxeflixel.com/flixel/tweens/FlxEase.html)
-
-### `doTweenColor(tag:String, vars:String, targetColor:String, duration:Float, ease:String)`
-Do a Tween on an object's color
-
-**Calling this function will cancel another tween that is using the same tag!**
-* `tag` - Once the tween is finished, it will do a callback of `onTweenCompleted(tag)`
-* `vars` - Variable to tween, example: `sprite` for tweening sprite's X position, `sprite.scale` for tweening sprite's Scale X
-* `targetColor` - The color the object will have when the tween ends (Must be in hexadecimal!)
-* `duration` - How much time it will take for the tween to end
-* `ease` - The tweening method used, example: `linear`, `circInOut`. Check the link on the note i've added up here
-
-Example: To tween sprite's color to Red, you should use `doTweenColor('tween', 'sprite', 'FF0000', 1, 'linear')`, when the tween ends, it will do a callback for `onTweenCompleted('tween')`
-[Lists of tween that can be done.](https://api.haxeflixel.com/flixel/tweens/FlxEase.html)
-
-### `setMouseVisibility(?show:Bool = true)`
-Sets the visibility for the cursor.
-* `show` - Whatever or not you want to show the cursor icon.
-
-### `playSound(sound:String)`
-Plays sound from mods/raw/sounds.
-* `sound` - Name of the file to play.
-
-### `moveTowardsMouse(tag:String, speed:Int = 60)`
-Moves the sprite to the mouse's `x` and `y` position.
-
-* `tag` - The sprite tag.
-* `speed` - What speed do you wanna use? Defaults to 60 if empty.
-
-### `sendPopup(?title:String = "", desc:String = "")`
-Sends a window popup from the engine.
-
-* `title` - Title for your window popup, leave empty for `modName`. 
-* `desc` - Description for your window popup, will be an error if nothing is set.
-
-### `randomInt(?min:Int = 1, ?max:Int = 10)` -> `number`
-Gets min and max, randomizes the integer and returns the result.
-
-* `min` - Minimum for the integer. Default is 1.
-* `max` - Maximum for the integer. Default is 10.
-
-### `randomFloat(?min:Int = 0, ?max:Int = 1)` -> `number`
-Same as `randomInt` but it's returning a random float.
-
-* `min` - Minimum for the float. Default is 0.
-* `max` - Maximum for the float. Default is 1.
-
-### `randomBool(?chance:Float = 50)` -> `boolean`
-Returns `true` or `false` depending on how high your chance is and how large the number is.
-
-* `chance` -  How low or high you want the chances, can be 0 - 100. Default is 50.
-
-### `cleanMemory()`
-Uses garbage collect to clean memory.
-
-***WARNING:***
-Doing this multiple amount of times can cause lag spikes, so be careful and do not make it trigger every frame!
-You should put it on `create` function.
-
-### `makeGraphic(obj:String, ?width:Int = 256, ?height:Int = 256, ?color:String = "FFFFFF")`
-Used for making an object use a solid color Width x Height frame instead of a texture.
-* `obj` - Lua Sprite tag or Object variable name
-* `width` - Width in pixels of the graphic you want to create
-* `height` - Height in pixels of the graphic you want to create
-* `color` - Color string, works the same as `getColorFromHex()`
-
-Example: Use `makeGraphic('testBlackSquare', 1000, 1000, '000000')` to make the Lua Sprite with the tag "testBlackSquare" turn into a 1000x1000 black square.
-
-### `screenCenter(obj:String, ?pos:String = 'xy')`
-Centers a object on screen
-
-### `stringEndsWith(str:String, end:String)` -> `boolean`
-Checks if `str` ends with `end`
-
-### `stringSplit(str:String, split:String)` -> `array`
-Splits string with `split` delimeter to array of strings
-
-### `stringStartsWith(str:String, start:String)` -> `boolean`
-Checks if `str` starts with `start`
-
-### `stringTrim(str:String)` -> `string`
-Removes empty characters from the beginning and end of `string`
-
-### `scaleObject(obj:String, x:Float, y:Float)`
-Scales an object/tag with the listed arguments
-* `obj` - Your sprite/text tag.
-* `x` - Scale to X, Set to 1 for default.
-* `y` - Scale to Y, Set to 1 for default.
-
-### `runTimer(tag:String, time:Float = 1, loops:Int = 1)`
-Runs a timer with a determined duration and loops count.
-
-**Calling this function will cancel another timer that is using the same tag!**
-* `tag` - Once the timer is finished, it will do a callback of `timerCompleted(tag, loops, loopsLeft)`
-* `time` - Optional value, how much time it takes to finish a loop. Default value is `1`
-* `loops` - Optional value, how much loops should it do, if it's set to `0`, it will repeat indefinitely. Default value is `1`
+**Args**:
+* `tag` - The text's tag name.
 
 ### `cancelTimer(tag:String)`
-Cancels a timer using the tag `tag`, if there even is one.
+Cancels a Timer created with `runTimer`.
+
+**Args**:
+* `tag` - Timer's Lua name tag.
 
 ### `cancelTween(tag:String)`
-Cancels a tween using the tag `tag`, if there even is one.
+Cancels a Tween created with any of the Tween functions.
 
-### `getContent(file:String = '')` -> `string`
-Gets the file, reads it and returns the String.
+**Args**:
+* `tag` - Tween's tag.
 
-**Make sure the file exists, if it doesn't then warning is thrown.**
+### `clearConsole()`
+Clears the console from the window, will increase performance well.
 
-`file` - File path inside `mods/raw/assets/data`
+### `collectGarbage(void)`
+Cleans up memory.
+
+### `doTweenAlpha(tag:String, vars:String, value:Dynamic, duration:Float, ?ease:String = 'linear')`
+Starts a simple tween to change the Sprite's Alpha and call function `tweenCompleted` when it ends. Returns the formatted Tween tag.
+
+**Args**:
+* `tag` - Tween tag for the `tweenCompleted` function, it should be unique or it will overwrite the previous one with the same name.
+* `vars` - Sprite variable name or Sprite nametag.
+* `value` - Target value at the end of the tween.
+* `duration` - Tween duration (in seconds).
+* `ease` *(Optional)* - [Tween ease](https://api.haxeflixel.com/flixel/tweens/FlxEase.html), defaults to `"linear"`.
+
+### `doTweenAngle(tag:String, vars:String, value:Dynamic, duration:Float, ?ease:String = 'linear')`
+Starts a simple tween to change the Sprite's Angle and call function `tweenCompleted` when it ends. Returns the formatted Tween tag.
+
+**Args**:
+* `tag` - Tween tag for the `tweenCompleted` function, it should be unique or it will overwrite the previous one with the same name.
+* `vars` - Sprite variable name or Sprite nametag.
+* `value` - Target value at the end of the tween.
+* `duration` - Tween duration (in seconds).
+* `ease` *(Optional)* - [Tween ease](https://api.haxeflixel.com/flixel/tweens/FlxEase.html), defaults to `"linear"`.
+
+### `doTweenColor(tag:String, vars:String, targetColor:String, duration:Float, ?ease:String = 'linear')`
+Starts a simple tween to change the Sprite's Color and call function `tweenCompleted` when it ends. Returns the formatted Tween tag.
+
+**Args**:
+* `tag` - Tween tag for the `tweenCompleted` function, it should be unique or it will overwrite the previous one with the same name.
+* `vars` - Sprite variable name or Sprite nametag.
+* `value` - Target value at the end of the tween.
+* `duration` - Tween duration (in seconds).
+* `ease` *(Optional)* - [Tween ease](https://api.haxeflixel.com/flixel/tweens/FlxEase.html), defaults to `"linear"`.
+
+### `doTweenX(tag:String, vars:String, value:Dynamic, duration:Float, ?ease:String = 'linear')`
+Starts a simple tween to change the Sprite's X and call function `tweenCompleted` when it ends. Returns the formatted Tween tag.
+
+**Args**:
+* `tag` - Tween tag for the `tweenCompleted` function, it should be unique or it will overwrite the previous one with the same name.
+* `vars` - Sprite variable name or Sprite nametag.
+* `value` - Target value at the end of the tween.
+* `duration` - Tween duration (in seconds).
+* `ease` *(Optional)* - [Tween ease](https://api.haxeflixel.com/flixel/tweens/FlxEase.html), defaults to `"linear"`.
+
+### `doTweenY(tag:String, vars:String, value:Dynamic, duration:Float, ?ease:String = 'linear')`
+Starts a simple tween to change the Sprite's Y and call function `tweenCompleted` when it ends. Returns the formatted Tween tag.
+
+**Args**:
+* `tag` - Tween tag for the `tweenCompleted` function, it should be unique or it will overwrite the previous one with the same name.
+* `vars` - Sprite variable name or Sprite nametag.
+* `value` - Target value at the end of the tween.
+* `duration` - Tween duration (in seconds).
+* `ease` *(Optional)* - [Tween ease](https://api.haxeflixel.com/flixel/tweens/FlxEase.html), defaults to `"linear"`.
+
+### `exit()`
+Exits the LuApplication.
+
+### `get(variable:String)` -> `?`
+Returns the value of a property or variable for sprites or texts, a variable saved through `setVar` or a Lua Sprite/Text.
+
+**Args**:
+* `variable` - Variable or Property.
 
 ### `getColorFromFlx(color:String = '')` -> `FlxColor`
-Gets the color from FlxColor and returns it's color value.
+Alias for `FlxColor`.
 
-* `color` - The color you want to use.
+**Args**:
+* `color` - Color hexadecimal string or [color name](https://api.haxeflixel.com/flixel/util/FlxColor.html).
 
-**If `color` is empty, it will use the `WHITE` color.**
+### `getContent(path:String)` -> `string`
+Loads a File as text and returns its content. If the file couldn't be found, it will return null.
 
-[Lists of FlxColor that can be used](https://api.haxeflixel.com/flixel/util/FlxColor.html)
+**Args**:
+* `file` - File name path.
 
-### `setWindowName(name:String)`
-Sets the window name next to the icon.
+### `getDistance(tag1:String, tag2:String)` -> `float`
+Gets the sprite or text's tag distance and returns the value.
 
-* `name` - The name of the window you want to set, defaults to `LuApps v{version} - modName`.
+**Args**:
+* `tag1` - The first sprite or text tag.
+* `tag2` - The second sprite or text tag.
+
+### `keyJustPressed(name:String)` -> `boolean`
+Returns whether a specific keyboard button just got pressed.
+
+**Args**:
+* `button` - [Click here for the full list of buttons](https://api.haxeflixel.com/flixel/input/keyboard/FlxKey.html)
+
+### `keyPressed(name:String)` -> `boolean`
+Returns whether a specific keyboard button is being pressed.
+
+**Args**:
+* `button` - [Click here for the full list of buttons](https://api.haxeflixel.com/flixel/input/keyboard/FlxKey.html)
+
+### `makeGraphic(obj:String, ?width:Int = 256, ?height:Int = 256, ?color:String = "FFFFFF")`
+Generates a solid color square as graphic for a Lua Sprite.
+
+**Args**:
+* `tag` - Sprite variable name or Lua Sprite nametag.
+* `width` *(Optional)* - Graphic width in pixels. Defaults to 256.
+* `height` *(Optional)* - Graphic height in pixels. Defaults to 256.
+* `color` *(Optional)* - Color hexadecimal string or [color name](https://api.haxeflixel.com/flixel/util/FlxColor.html).
+
+### `makeSprite(tag:String, ?image:String, ?x:Float = 0, ?y:Float = 0)`
+Makes a Sprite with a tag names `tag` with the image `image` on position `x` and `y`.
+
+## Note that if another `tag` exists and is the same as what your tag is inputted, it will be overwritten!
+
+**Args**:
+* `tag` - The name of your sprite tag that can be used to edit and customize it.
+* `image` *(Optional)* - The image you currently want to use, Image location is on `assets/images/*.png`.
+* `x` *(Optional)* - The X position to use.
+* `y` *(Optional)* - The Y position to use.
+
+### `makeText(tag:String, text:String, width:Int, x:Float, y:Float)`
+Makes a text with the tag named `tag` and the text being `text` with the width being `width` on position `x` and `y`
+
+**ARGS**:
+* `tag` - The text's tag.
+* `text` - The name of the text you wanna use.
+* `width` - The width of the text you wanna use, recommended to use 1280.
+* `x` - The x's position.
+* `y` - The y's position.
+
+### `mouseClicked(button:String)` -> `boolean`
+Returns whether the Mouse button just got clicked in this frame.
+
+**Args**:
+* `button` - Can be: `"left"`, `"middle"` or `"right"`. Defaults to `"left"`
+
+### `mousePressed(button:String)` -> `?button:String = 'left'`
+Returns whether the Mouse button is being held currently.
+
+**Args**:
+* `button` - Can be: `"left"`, `"middle"` or `"right"`.
+
+### `move(tag:String, xy:String = "xy", px:Float = 10)`
+Moves a sprite's tag or text's tag's x or y position.
+
+**Args**:
+* `tag` - The sprite or text tag.
+* `xy` *(Optional)* - Type of position to move, Available `xy` are `"x"`, `"y"`, `"xy"`.
+* `px` *(Optional)* - How much pixels to move.
+
+### `moveTowardsMouse(tag:String, speed:Int = 60)`
+Moves a sprite to the mouse at pixel speed to 60 or something else.
+
+**Args**:
+* `tag` - The sprite's tag to use.
+* `speed` - The speed by pixel.
 
 ### `objectsOverlap(obj1:String, obj2:String)` -> `boolean`
-Checks if `obj1` and `obj2` are colliding, returns `true` if they're colliding, will return `false` if they aren't.
+Returns whether two Object hitboxes are overlapping each other, useful for collision checking.
 
-* `obj1` - The first object tag to choose.
-* `obj2` - The second object tag to choose.
+**Args**:
+* `obj1` - Variable name of the instance or Lua Object nametag of the first object.
+* `obj2` - Variable name of the instance or Lua Object nametag of the second object.
 
-### `runHaxeCode(codeToRun:String)` -> `?`
-Runs haxe code and either returns the result you've inputted or changes how it looks.
+### `playMusic(music:String, ?volume:Float = 1, ?loop:Bool = false)`
+Plays a music, used for Pre/Post Song cutscenes.
 
-* `codeToRun` - The haxe code to run.
+**Args**:
+* `music` - Music path inside "assets/music/" folder, don't include the extension!
+* `volume` *(Optional)* - Ranges from 0 to 1, defaults to 1.
+* `loop` *(Optional)* - Should sound loop indefinitely?
 
-### `addHaxeLibrary(libName:String, ?libPackage:String = '')`
-Adds a haxe module for HScripts.
+### `playSound(sound:String)`
+Plays a sound with the path `sound`.
 
-* `libName` - The library name from haxelib.
-* `libPackage` - The package name from haxelib.
+**Args**:
+* `sound` - Sound path inside "assets/sounds/" folder, don't include the extension!
+
+### `print(text:String)`
+`print`s the text on the window's console.
+
+**Args**:
+* `text` - The text you want to input.
+
+### `randomBool(?chance:Float = 50)` -> `boolean`
+Randomizer that returns either `true` or `false`.
+
+**Args**:
+* `chance` - Ranges from 0 to 100. Defaults to 50%
+
+### `randomFloat(?min:Float = 0, ?max:Float = 1)` -> `float`
+Randomizer that returns a float value.
+
+**Args**:
+* `min` *(Optional)* - Minimal number to randomize, defaults to 0.
+* `max` *(Optional)* - Max number to randomize, defaults to 1.
+
+### `randomInt(?min:Int = 1, ?max:Int = 10)` -> `int`
+Randomizer that returns an integer value.
+
+**Args**:
+* `min` *(Optional)* - Minimal number to randomize, defaults to 1.
+* `max` *(Optional)* - Max number to randomize, defaults to 10.
+
+### `removeSprite(tag:String)`
+Removes the sprite named `tag` and will be destroyed to free up memory.
+
+**Args**:
+* `tag` - The sprite's tag name to destroy.
+
+### `removeText(tag:String)`
+Removes the text's `tag` and destroys it and cleans up ram.
+
+**Args**:
+* `tag` - The text's tag name to destroy it.
+
+### `resetWindowSize()`
+Resets the window size to the currently set window size from Prefs.
+
+### `runTimer(tag:String)`
+Runs a timer and triggers it to `timerComplete`.
+
+### `scaleObject(obj:String, x:Float, y:Float, updateHitbox:Bool = true)`
+Scales an Object by a ratio.
+
+**Args**:
+* `tag` - Variable name of the instance or Lua Object nametag.
+* `x` - Scale ratio X.
+* `y` - Scale ratio Y.
+
+### `screenCenter(obj:String, pos:String = 'xy')`
+Centers an Object to the Screen on the specified axis.
+
+**Args**:
+* `tag` - Variable name of the instance or Lua Object nametag.
+* `axis` *(Optional)* - can be `"X"`, `"Y"` or `"XY"`, defaults to `"XY"`.
+
+### `sendPopup(?title:String = "", desc:String = "")`
+Uses the window api to send a popup with the title being `title` and the description being `desc`.
+
+**Args**:
+* `title` *(Optional)* - The title name to set, defaults to mod name if nothing is set..
+* `desc` - The description for the popup.
+
+### `set(variable:String, value:Dynamic)`
+Sets the value of a property or variable inside PlayState, a variable saved through `setVar` or a Lua Sprite/Text. Returns "value".
+
+**Args**:
+* `variable` - Variable or Property.
+* `value` - Value to set.
+
+### `setBlend(obj:String, blend:String = '')` -> `boolean`
+Changes the Blend Mode of an object, similarly to various image editors. Returns whether the operation was successful.
+
+**Args**:
+* `tag` - Variable name of the instance or Lua Object nametag.
+* `blend` - [Blend mode name](https://api.haxeflixel.com/flash/display/BlendMode.html), leave empty for using the default blend mode.
+
+*Note: Some blend modes like "OVERLAY" just seem to not work at all!*
+
+### `setClipboardText(text:String)`
+Overwrites the current clipboard text to the current text argument.
+
+**Args**:
+* `text` - The text you want to overwrite.
+
+### `setIcon(image:String)`
+Sets the window's icon to the image set.
+
+**Args**:
+* `image` - Image name from `mods\[mod name]\assets\images`.
+
+### `setMouseVisibility(?show:Bool = true)`
+Sets the mouse's visibility using the `show` argument
+
+**Args**:
+* `show` *(Optional)* - Whatever or not you want to show the cursor, Defaults to `true` if nothing is set.
+
+### `setTextAlignment(tag:String, alignment:String = 'left')` -> `boolean`
+Changes a Text's Alignment. Returns `true` if the operation was successful, throws a warning if text object is missing and returns `false`.
+
+**Args**:
+* `tag` - Text instance variable/Lua Text nametag.
+* `alignment` - Can be: `"left"`, `"right"`, `"center"`. Defaults to `"left"`.
+
+### `setTextBorder(tag:String, size:Float, color:String)` -> `boolean`
+Changes a Text's Border properties. Returns `true` if the operation was successful, throws an error if text object is missing and returns `false`.
+
+**Args**:
+* `tag` - Text instance variable/Lua Text nametag.
+* `size` - Border thickness.
+* `color` - Color hexadecimal string.
+
+### `setTextBorderStyle(tag:String, style:String, hexColor:String, ?size:Float = 1, ?quality:Float = 1)` -> `boolean`
+Sets the text's border properties that you can set or change the border properties.
+
+**ARGS**:
+* `tag` - The text's tag name.
+* `style` - What style to use, Can be: `"shadow"`, `"outline"` and `"outlinefast"`, Defaults to `"NONE"` if there is nothing set or doesn't exist.
+* `hexColor` - The hexadecimal color to use, can be `0xAARRGGBB` or `RRGGBB`.
+* `size` *(Optional)* - The size for the border.
+* `quality` *(Optional)* - The quality you want to set.
+
+### `setTextColor(tag:String, color:String)` -> `boolean`
+Changes a Text's color. Returns `true` if the operation was successful, throws an error if text object is missing and returns `false`.
+
+**Args**:
+* `tag` - Text instance variable/Lua Text nametag.
+* `color` - Color hexadecimal string.
+
+### `setTextFont(tag:String, newFont:String)` -> `boolean`
+Changes a Text's font. Returns `true` if the operation was successful, throws an error if text object is missing and returns `false`.
+
+**Args**:
+* `tag` - Text instance variable/Lua Text nametag.
+* `font` - Text font path.
+
+### `setTextSize(tag:String, size:Int)` -> `boolean`
+Sets the text's `tag` size to `size`.
+
+**ARGS**:
+* `tag` - The text's `tag` name to set the size to.
+* `size` - The text you want to set.
+
+### `setTextString(tag:String, text:String)` -> `boolean`
+Sets the text's `tag` string to `text`.
+
+**ARGS**:
+* `tag` - The text's `tag` name to set the text to.
+* `text` - The text you want to set.
+
+### `setWindowName(name:String)`
+Sets the window name to whatever you want!
+
+**Args**:
+* `name` - The name of the window you wanna set.
+
+### `setWindowSize(?width:Int = 1280, ?height:Int = 720)`
+Sets the window size to whatever input you set.
+
+**Args**:
+* `width` *(Optional)* - Pixel Width to use.
+* `height` *(Optional)* - Pixel Height to use.
+
+### `stringEndsWith(str:String, end:String)` -> `boolean`
+Check if `str` ends with `end`.
+
+**Args**:
+* `str` - String being checked.
+* `end` - String to check if the previous value ends with it.
+
+### `stringSplit(str:String, split:String)` -> `array`
+Shortcut for `String.split` in Lua.
+
+**Args**:
+* `str` - String being checked.
+* `split` - String delimiter.
+
+### `stringStartsWith(str:String, start:String)` -> `boolean`
+Shortcut for `StringTools.startsWith` in Lua.
+
+**Args**:
+* `str` - String being checked.
+* `start` - String to check if the previous value starts with it.
+
+### `stringTrim(str:String)` -> `string`
+Clears the spaces at the start and end of a string.
+
+**Args**:
+* `str` - String being checked.
+
+### `switchApp(title:String = "Choose a file.", filter:String = "*")` -> `string`
+Switches the app from Currently running LuApp to The new one to load..
+
+**Args**:
+* `name` - The LuApp to load on mods folder, it should load this: `mods/(name)/source/main.lua`
+
 
 
 # Variables
 ### `author` -> `string`
-The current author that made the mod.
+Returns the author of this LuApplication.
+
+### `clipboardItem` -> `string`
+Returns the text stored in the clipboard.
+
+### `fps` -> `int`
+Returns the current FPS running.
 
 ### `fullscreen` -> `boolean`
-Whatever or not if the fullscreen is used or not.
+Returns if the window is in fullscreen.
 
-### `height` -> `number`
-Gets the height of the window.
-
-### `mouseMoved` -> `boolean`
-Checks if the mouse is moved or not.
-
-### `mouseX` -> `number`
-Gets the mouse's `x` position.
-
-### `mouseY` -> `number`
-Gets the mouse's `y` position.
-
-### `width` -> `number`
-Gets the width of the window.
-
-### `fps` -> `number`
-Fetches the FPS that it's using.
-
-### `modName` -> `string`
-The name of the mod launched from PlayState.
-
-### `modRaw` -> `string`
-The path of the mod next to the engine that it's running.
-
-### `time` -> `number`
-Sees how long has it ran for.
-
-### `osName` -> `string`
-Gets the running Operating System's Name.
-
-An example would be if you're running '**Generic PnP Monitor**'.
-
-### `version` -> `string`
-The current version of LuApps, should be returning something like `0.0.1`.
+### `height` -> `int`
+Returns the window's height.
 
 ### `lowDetail` -> `boolean`
-The current setting if the user has set "Low Detail" to on or off.
+Returns if the user has set the low detail on or off.
+
+### `memory` -> `string`
+Returns the current memory usage.
+
+### `mempeak` -> `string`
+Returns the maximum memory usage.
+
+### `modName` -> `string`
+Returns the LuApps name.
+
+### `modRaw` -> `string`
+Returns the LuApps raw mod folder name.
+
+### `mouseMoved` -> `boolean`
+Returns if the mouse has been moved by the user.
+
+### `mouseX` -> `int`
+Returns the mouse's X Position.
+
+### `mouseY` -> `int`
+Returns the mouse's Y Position.
+
+### `time` -> `float`
+Returns how long the LuApplication has been ran for.
+
+### `version` -> `string`
+Returns the LuApps version.
+
+### `width` -> `int`
+Returns the window's width.
 
 
 # Events
 ### `create()`
-Function called when script is loaded.
+Called after this script has been fully initialized.
+
+### `timerComplete(tag:String, loops:Int, loopsLeft:Int)`
+Called when a timer with a `tag` finishes.
+
+### `tweenCompleted(tag:String, ?vars:String)`
+Called when a tween with a `tag` finishes.
 
 ### `update(elapsed:Float)`
-Function called when script moves 1 frame.
-
-### `tweenComplete(tag:String)`
-Function called when a tween is completed.
+Called on each game frame update.
 
