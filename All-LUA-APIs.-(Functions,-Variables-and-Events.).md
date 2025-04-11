@@ -4,9 +4,11 @@ Includes all VARIABLES, FUNCTIONS and EVENTS on all and what they do!
 
 If there's something below, but don't know what they do? You can use CTRL+F and find which function or variable and then see what it does for the function, event or variable!
 
+<small>This was generated, click [here](https://github.com/NAEL2XD/LuApps/blob/main/extras/main.py) for the code.</small>
+
 There are a total of:
-* 58 functions.
-* 16 variables.
+* 61 functions.
+* 17 variables.
 * 4 events.
 
 # Functions
@@ -38,7 +40,7 @@ Cancels a Tween created with any of the Tween functions.
 ### `clearConsole()`
 Clears the console from the window, will increase performance well.
 
-### `collectGarbage(void)`
+### `collectGarbage()`
 Cleans up memory.
 
 ### `doTweenAlpha(tag:String, vars:String, value:Dynamic, duration:Float, ?ease:String = 'linear')`
@@ -106,8 +108,10 @@ Alias for `FlxColor`.
 **Args**:
 * `color` - Color hexadecimal string or [color name](https://api.haxeflixel.com/flixel/util/FlxColor.html).
 
-### `getContent(path:String)` -> `string`
+### `getContent(file:String = '')` -> `string`
 Loads a File as text and returns its content. If the file couldn't be found, it will return null.
+
+**The default path is in `mods/___/assets/data/`
 
 **Args**:
 * `file` - File name path.
@@ -119,17 +123,29 @@ Gets the sprite or text's tag distance and returns the value.
 * `tag1` - The first sprite or text tag.
 * `tag2` - The second sprite or text tag.
 
-### `keyJustPressed(name:String)` -> `boolean`
+### `keyJustPressed(?key:String)` -> `boolean`
 Returns whether a specific keyboard button just got pressed.
 
 **Args**:
 * `button` - [Click here for the full list of buttons](https://api.haxeflixel.com/flixel/input/keyboard/FlxKey.html)
 
-### `keyPressed(name:String)` -> `boolean`
+### `keyJustReleased(?key:String)` -> `boolean`
+Returns whether a specific keyboard button got released on the current frame.
+
+**Args**:
+* `key` *(Optional)* - [Click here for the full list of buttons](https://api.haxeflixel.com/flixel/input/keyboard/FlxKey.html)
+
+### `keyPressed(?key:String)` -> `boolean`
 Returns whether a specific keyboard button is being pressed.
 
 **Args**:
 * `button` - [Click here for the full list of buttons](https://api.haxeflixel.com/flixel/input/keyboard/FlxKey.html)
+
+### `keyReleased(?key:String)` -> `boolean`
+Returns whether a specific keyboard button got released.
+
+**Args**:
+* `key` *(Optional)* - [Click here for the full list of buttons](https://api.haxeflixel.com/flixel/input/keyboard/FlxKey.html)
 
 ### `makeGraphic(obj:String, ?width:Int = 256, ?height:Int = 256, ?color:String = "FFFFFF")`
 Generates a solid color square as graphic for a Lua Sprite.
@@ -143,7 +159,7 @@ Generates a solid color square as graphic for a Lua Sprite.
 ### `makeSprite(tag:String, ?image:String, ?x:Float = 0, ?y:Float = 0)`
 Makes a Sprite with a tag names `tag` with the image `image` on position `x` and `y`.
 
-## Note that if another `tag` exists and is the same as what your tag is inputted, it will be overwritten!
+> Note that if another `tag` exists and is the same as what your tag is inputted, it will be overwritten!
 
 **Args**:
 * `tag` - The name of your sprite tag that can be used to edit and customize it.
@@ -154,26 +170,38 @@ Makes a Sprite with a tag names `tag` with the image `image` on position `x` and
 ### `makeText(tag:String, text:String, width:Int, x:Float, y:Float)`
 Makes a text with the tag named `tag` and the text being `text` with the width being `width` on position `x` and `y`
 
-**ARGS**:
+**Args:**:
 * `tag` - The text's tag.
 * `text` - The name of the text you wanna use.
 * `width` - The width of the text you wanna use, recommended to use 1280.
 * `x` - The x's position.
 * `y` - The y's position.
 
-### `mouseClicked(button:String)` -> `boolean`
+### `mouseClicked(?button:String)` -> `boolean`
 Returns whether the Mouse button just got clicked in this frame.
 
 **Args**:
 * `button` - Can be: `"left"`, `"middle"` or `"right"`. Defaults to `"left"`
 
-### `mousePressed(button:String)` -> `?button:String = 'left'`
+### `mouseJustReleased(?button:String)` -> `boolean`
+Returns whether the Mouse button just got released on the current frame.
+
+**Args**:
+* `button` *(Optional)* - Can be: `"left"`, `"middle"` or `"right"`. Defaults to `"left"`
+
+### `mousePressed(?button:String)` -> `boolean`
 Returns whether the Mouse button is being held currently.
 
 **Args**:
 * `button` - Can be: `"left"`, `"middle"` or `"right"`.
 
-### `move(tag:String, xy:String = "xy", px:Float = 10)`
+### `mouseReleased(?button:String)` -> `boolean`
+Returns whether the Mouse button just got released currently.
+
+**Args**:
+* `button` *(Optional)* - Can be: `"left"`, `"middle"` or `"right"`. Defaults to `"left"`
+
+### `move(tag:String, ?xy:String = "xy", ?px:Float = 10)`
 Moves a sprite's tag or text's tag's x or y position.
 
 **Args**:
@@ -181,12 +209,12 @@ Moves a sprite's tag or text's tag's x or y position.
 * `xy` *(Optional)* - Type of position to move, Available `xy` are `"x"`, `"y"`, `"xy"`.
 * `px` *(Optional)* - How much pixels to move.
 
-### `moveTowardsMouse(tag:String, speed:Int = 60)`
+### `moveTowardsMouse(tag:String, ?speed:Int = 60)` -> ``
 Moves a sprite to the mouse at pixel speed to 60 or something else.
 
 **Args**:
 * `tag` - The sprite's tag to use.
-* `speed` - The speed by pixel.
+* `speed` *(Optional)* - The speed by pixel.
 
 ### `objectsOverlap(obj1:String, obj2:String)` -> `boolean`
 Returns whether two Object hitboxes are overlapping each other, useful for collision checking.
@@ -195,19 +223,11 @@ Returns whether two Object hitboxes are overlapping each other, useful for colli
 * `obj1` - Variable name of the instance or Lua Object nametag of the first object.
 * `obj2` - Variable name of the instance or Lua Object nametag of the second object.
 
-### `playMusic(music:String, ?volume:Float = 1, ?loop:Bool = false)`
-Plays a music, used for Pre/Post Song cutscenes.
-
-**Args**:
-* `music` - Music path inside "assets/music/" folder, don't include the extension!
-* `volume` *(Optional)* - Ranges from 0 to 1, defaults to 1.
-* `loop` *(Optional)* - Should sound loop indefinitely?
-
 ### `playSound(sound:String)`
 Plays a sound with the path `sound`.
 
 **Args**:
-* `sound` - Sound path inside "assets/sounds/" folder, don't include the extension!
+* `sound` - Sound path inside "mods/___/assets/sounds/" folder, don't include the extension!
 
 ### `print(text:String)`
 `print`s the text on the window's console.
@@ -219,7 +239,7 @@ Plays a sound with the path `sound`.
 Randomizer that returns either `true` or `false`.
 
 **Args**:
-* `chance` - Ranges from 0 to 100. Defaults to 50%
+* `chance` *(Optional)* - Ranges from 0 to 100. Defaults to 50%
 
 ### `randomFloat(?min:Float = 0, ?max:Float = 1)` -> `float`
 Randomizer that returns a float value.
@@ -250,10 +270,15 @@ Removes the text's `tag` and destroys it and cleans up ram.
 ### `resetWindowSize()`
 Resets the window size to the currently set window size from Prefs.
 
-### `runTimer(tag:String)`
-Runs a timer and triggers it to `timerComplete`.
+### `runTimer(tag:String, ?time:Float = 1, ?loops:Int = 1)`
+Starts a timer that calls "timerCompleted" when it ends.
+Returns the formatted Timer tag.
 
-### `scaleObject(obj:String, x:Float, y:Float, updateHitbox:Bool = true)`
+- `tag` - Timer tag for the "timerCompleted" function.
+- `time` **(Optional)** - How much time it should take per loop (in seconds).
+- `loops` **(Optional)** - How many times the Timer should loop, every loop calls timerCompleted, set to zero to repeat indefinitely
+
+### `scaleObject(obj:String, x:Float, y:Float)` -> ``
 Scales an Object by a ratio.
 
 **Args**:
@@ -261,14 +286,14 @@ Scales an Object by a ratio.
 * `x` - Scale ratio X.
 * `y` - Scale ratio Y.
 
-### `screenCenter(obj:String, pos:String = 'xy')`
+### `screenCenter(obj:String, ?pos:String = 'xy')` -> ``
 Centers an Object to the Screen on the specified axis.
 
 **Args**:
-* `tag` - Variable name of the instance or Lua Object nametag.
-* `axis` *(Optional)* - can be `"X"`, `"Y"` or `"XY"`, defaults to `"XY"`.
+* `obj` - Variable name of the instance or Object nametag.
+* `pos` *(Optional)* - can be `"X"`, `"Y"` or `"XY"`, defaults to `"XY"`.
 
-### `sendPopup(?title:String = "", desc:String = "")`
+### `sendPopup(desc:String = "", ?title:String = "")` -> ``
 Uses the window api to send a popup with the title being `title` and the description being `desc`.
 
 **Args**:
@@ -324,16 +349,6 @@ Changes a Text's Border properties. Returns `true` if the operation was successf
 * `size` - Border thickness.
 * `color` - Color hexadecimal string.
 
-### `setTextBorderStyle(tag:String, style:String, hexColor:String, ?size:Float = 1, ?quality:Float = 1)` -> `boolean`
-Sets the text's border properties that you can set or change the border properties.
-
-**ARGS**:
-* `tag` - The text's tag name.
-* `style` - What style to use, Can be: `"shadow"`, `"outline"` and `"outlinefast"`, Defaults to `"NONE"` if there is nothing set or doesn't exist.
-* `hexColor` - The hexadecimal color to use, can be `0xAARRGGBB` or `RRGGBB`.
-* `size` *(Optional)* - The size for the border.
-* `quality` *(Optional)* - The quality you want to set.
-
 ### `setTextColor(tag:String, color:String)` -> `boolean`
 Changes a Text's color. Returns `true` if the operation was successful, throws an error if text object is missing and returns `false`.
 
@@ -361,6 +376,16 @@ Sets the text's `tag` string to `text`.
 **ARGS**:
 * `tag` - The text's `tag` name to set the text to.
 * `text` - The text you want to set.
+
+### `setTextStyle(tag:String, style:String, hexColor:String, ?size:Float = 1, ?quality:Float = 1)` -> `boolean`
+Sets the text's border properties that you can set or change the border properties.
+
+**ARGS**:
+* `tag` - The text's tag name.
+* `style` - What style to use, Can be: `"shadow"`, `"outline"` and `"outlinefast"`, Defaults to `"NONE"` if there is nothing set or doesn't exist.
+* `hexColor` - The hexadecimal color to use, can be `0xAARRGGBB` or `RRGGBB`.
+* `size` *(Optional)* - The size for the border.
+* `quality` *(Optional)* - The quality you want to set.
 
 ### `setWindowName(name:String)`
 Sets the window name to whatever you want!
@@ -425,6 +450,9 @@ Returns if the window is in fullscreen.
 
 ### `height` -> `int`
 Returns the window's height.
+
+### `keysPressed` -> `Array<FlxKeys>`
+Returns an Table of Key that are in a pressed state.
 
 ### `lowDetail` -> `boolean`
 Returns if the user has set the low detail on or off.
