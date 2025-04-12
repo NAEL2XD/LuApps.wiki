@@ -6,4 +6,4 @@ Here are the examples that was made for LuApps.
 
 [Gradient Testing: Tests the gradient from the Application Menu. (requires >v0.1.0)](https://drive.google.com/file/d/10chOMhvLNgDDWtRRzzoeEb57I0FsMUhe/view?usp=sharing)
 
-[String Formatting: Formats a string in a fancy way (supports money, bytes and time.) (requires >v0.1.0)(https://drive.google.com/file/d/1ryAwQ4utSkkEIRtq6icEZHqxfbci5-ue/view?usp=sharing)
+[String Formatting: Formats a string in a fancy way (supports money, bytes and time.) (requires >v0.1.0)](https://drive.google.com/file/d/1ryAwQ4utSkkEIRtq6icEZHqxfbci5-ue/view?usp=sharing)
