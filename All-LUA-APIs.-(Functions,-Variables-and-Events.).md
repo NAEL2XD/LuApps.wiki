@@ -4,11 +4,9 @@ Includes all VARIABLES, FUNCTIONS and EVENTS on all and what they do!
 
 If there's something below, but don't know what they do? You can use CTRL+F and find which function or variable and then see what it does for the function, event or variable!
 
-<small>This was generated, click [here](https://github.com/NAEL2XD/LuApps/blob/main/extras/main.py) for the code.</small>
-
 There are a total of:
-* 61 functions.
-* 17 variables.
+* 80 functions.
+* 16 variables.
 * 4 events.
 
 # Functions
@@ -42,6 +40,12 @@ Clears the console from the window, will increase performance well.
 
 ### `collectGarbage()`
 Cleans up memory.
+
+### `debugger(?allow:Bool = false)`
+If you only want to enable debugging or not.
+
+**Args:**
+* `allow` *(Optional)* - Whatever or not you want to enable it or not.
 
 ### `doTweenAlpha(tag:String, vars:String, value:Dynamic, duration:Float, ?ease:String = 'linear')`
 Starts a simple tween to change the Sprite's Alpha and call function `tweenCompleted` when it ends. Returns the formatted Tween tag.
@@ -96,6 +100,37 @@ Starts a simple tween to change the Sprite's Y and call function `tweenCompleted
 ### `exit()`
 Exits the LuApplication.
 
+### `fileExists(filePath:String)` -> `boolean`
+Returns true if the file input exists.
+
+**Args:**
+* `filePath` - File name path
+
+### `formatBytes(bytes:Float, precision:Int = 2)` -> `string`
+Takes an amount of bytes and finds the fitting unit, Makes sure that the value is below 1024.
+Example: formatBytes(123456789) -> 117.74MB
+
+**Args:**
+* `bytes` - How many bytes to use?
+* `precision` *(Optional)* - The amount of decimals to use, defaults to `2`
+
+### `formatMoney(amount:Float, showDecimal:Bool = true, englishStyle:Bool = true)` -> `string`
+Automatically commas and decimals in the right places for displaying money amounts.
+Does not include a dollar sign or anything, so doesn't really do much if you call say `formatMoney(10, false)`.
+However, very handy for displaying large sums or decimal money values.
+
+**Args:**
+* `amount` - How much moneys (in dollars, or the equivalent "main" currency - i.e. not cents).
+* `showDecimal` *(Optional)* - Whether to show the decimals/cents component. Default to `true`
+* `englishStyle` *(Optional)* - Major quantities (thousands, millions, etc) separated by commas, and decimal by a period. Default to `true`
+
+### `formatTime(seconds:Float, showMS:Bool = false)` -> `string`
+Format seconds as minutes with a colon, an optionally with milliseconds too.
+
+**Args:**
+* `seconds` - The number of seconds (for example, time remaining, time spent, etc).
+* `showMS` *(Optional)* - Whether to show milliseconds after a "." as well. Default value is false. Defaults to `false`
+
 ### `get(variable:String)` -> `?`
 Returns the value of a property or variable for sprites or texts, a variable saved through `setVar` or a Lua Sprite/Text.
 
@@ -111,10 +146,19 @@ Alias for `FlxColor`.
 ### `getContent(file:String = '')` -> `string`
 Loads a File as text and returns its content. If the file couldn't be found, it will return null.
 
-**The default path is in `mods/___/assets/data/`
+**The default path is in `mods/___/assets/data/`**
 
 **Args**:
 * `file` - File name path.
+
+### `getDay()` -> `int`
+Returns the day of `this` Date (1-31 range) in the local timezone.
+
+### `getDecimals(num:Float)` -> `int`
+Returns the amount of decimals a `Float` has.
+
+**Args:**
+* `num` - The number to input.
 
 ### `getDistance(tag1:String, tag2:String)` -> `float`
 Gets the sprite or text's tag distance and returns the value.
@@ -122,6 +166,31 @@ Gets the sprite or text's tag distance and returns the value.
 **Args**:
 * `tag1` - The first sprite or text tag.
 * `tag2` - The second sprite or text tag.
+
+### `getFullYear()` -> `int`
+Returns the full year of `this` Date (4 digits) in the local timezone.
+
+### `getHours()` -> `int`
+Returns the hours of `this` Date (0-23 range) in the local timezone.
+
+### `getMinutes()` -> `int`
+Returns the minutes of `this` Date (0-59 range) in the local timezone.
+
+### `getMonth()` -> `int`
+Returns the month of `this` Date (0-11 range) in the local timezone.
+Note that the month number is zero-based.
+
+### `getSeconds()` -> `int`
+Returns the seconds of `this` Date (0-59 range) in the local timezone.
+
+### `getTime()` -> `float`
+Returns the timestamp (in milliseconds) of this date.
+
+### `getTimeFormat()` -> `string`
+Returns a string representation of this Date in the local timezone using the standard format YYYY-MM-DD HH:MM:SS.
+
+### `getWeekDay()` -> `int`
+Returns the day of the week of `this` Date (0-6 range, where 0 is Sunday) in the local timezone.
 
 ### `keyJustPressed(?key:String)` -> `boolean`
 Returns whether a specific keyboard button just got pressed.
@@ -189,6 +258,12 @@ Returns whether the Mouse button just got released on the current frame.
 **Args**:
 * `button` *(Optional)* - Can be: `"left"`, `"middle"` or `"right"`. Defaults to `"left"`
 
+### `mouseOverlaps(tag:String)` -> `Bool`
+Checks to see if some mouse overlaps this Sprite.
+
+**Args:**
+* `tag` - The tag to check if the mouse is overlapped.
+
 ### `mousePressed(?button:String)` -> `boolean`
 Returns whether the Mouse button is being held currently.
 
@@ -209,7 +284,7 @@ Moves a sprite's tag or text's tag's x or y position.
 * `xy` *(Optional)* - Type of position to move, Available `xy` are `"x"`, `"y"`, `"xy"`.
 * `px` *(Optional)* - How much pixels to move.
 
-### `moveTowardsMouse(tag:String, ?speed:Int = 60)` -> ``
+### `moveTowardsMouse(tag:String, ?speed:Int = 60)`
 Moves a sprite to the mouse at pixel speed to 60 or something else.
 
 **Args**:
@@ -234,6 +309,12 @@ Plays a sound with the path `sound`.
 
 **Args**:
 * `text` - The text you want to input.
+
+### `quickFile(name:string = "")` -> `string`
+Returns the file path to the path in `source/`, useful for the `require()` function.
+
+**Args:**
+* `name` - The name of the Lua File to point and load to.
 
 ### `randomBool(?chance:Float = 50)` -> `boolean`
 Randomizer that returns either `true` or `false`.
@@ -278,7 +359,14 @@ Returns the formatted Timer tag.
 - `time` **(Optional)** - How much time it should take per loop (in seconds).
 - `loops` **(Optional)** - How many times the Timer should loop, every loop calls timerCompleted, set to zero to repeat indefinitely
 
-### `scaleObject(obj:String, x:Float, y:Float)` -> ``
+### `saveContent()` -> `int`
+Stores `content` in the file specified by `pathFile`.
+
+**Args:**
+* `pathFile` - The name of the file to save as (extension not included).
+* `content` - The content to save as.
+
+### `scaleObject(obj:String, x:Float, y:Float)`
 Scales an Object by a ratio.
 
 **Args**:
@@ -286,14 +374,14 @@ Scales an Object by a ratio.
 * `x` - Scale ratio X.
 * `y` - Scale ratio Y.
 
-### `screenCenter(obj:String, ?pos:String = 'xy')` -> ``
+### `screenCenter(obj:String, ?pos:String = 'xy')`
 Centers an Object to the Screen on the specified axis.
 
 **Args**:
 * `obj` - Variable name of the instance or Object nametag.
 * `pos` *(Optional)* - can be `"X"`, `"Y"` or `"XY"`, defaults to `"XY"`.
 
-### `sendPopup(desc:String = "", ?title:String = "")` -> ``
+### `sendPopup(desc:String = "", ?title:String = "")`
 Uses the window api to send a popup with the title being `title` and the description being `desc`.
 
 **Args**:
@@ -315,6 +403,13 @@ Changes the Blend Mode of an object, similarly to various image editors. Returns
 * `blend` - [Blend mode name](https://api.haxeflixel.com/flash/display/BlendMode.html), leave empty for using the default blend mode.
 
 *Note: Some blend modes like "OVERLAY" just seem to not work at all!*
+
+### `setBrightness(tag:String, ?brightness:Float = 0)`
+Change's this sprite's color transform to brighten or darken it. Mimics Adobe Animate's "Brightness" color effect
+
+**Args:**
+* `tag` - The sprite tag to brighten or darken.
+* `brightness` *(Optional)* - Use 1.0 to fully brighten, -1.0 to fully darken, or anything inbetween. Defaults to `0`
 
 ### `setClipboardText(text:String)`
 Overwrites the current clipboard text to the current text argument.
@@ -450,9 +545,6 @@ Returns if the window is in fullscreen.
 
 ### `height` -> `int`
 Returns the window's height.
-
-### `keysPressed` -> `Array<FlxKeys>`
-Returns an Table of Key that are in a pressed state.
 
 ### `lowDetail` -> `boolean`
 Returns if the user has set the low detail on or off.
