@@ -11,3 +11,5 @@ Here are the examples that was made for LuApps.
 # Games
 
 [FNF': LuApps Version: A reworked version to Support LuApps. (requires >v0.1.0)](https://drive.google.com/file/d/1RHKvFuPuKk4izAmJn6TiTJ3zimR7HRpv/view?usp=sharing)
+
+[Reaction Test: Check your reaction skills by this LuApp application! (requires >v0.1.0)](https://drive.google.com/file/d/1mtxYH5L6BCLgPJnsSfZRDzpVksXYjQWa/view?usp=sharing)
